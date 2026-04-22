@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>栖居·抉择之路 | 居住区位决策互动剧</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #dae6f0 0%, #bdd3e6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, sans-serif;
+            padding: 20px;
+        }
+
+        /* 现代城镇风格 - 温馨卡纸设计 */
+        .game-container {
+            width: 1100px;
+            max-width: 100%;
+            background: #fffbf2;
+            border-radius: 48px;
+            box-shadow: 0 25px 40px -14px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.2s;
+            border: 1px solid #f0e2ce;
+        }
+
+        .game-header {
+            background: #fff4e4;
+            padding: 18px 28px;
+            border-bottom: 2px solid #e0cfb2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-area {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .game-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2c5f2d, #8fbc6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .role-badge {
+            background: #e7dcc4;
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #4a5b2e;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 20px;
+            background: #eef3e2;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            gap: 6px;
+            color: #2c3e2f;
+        }
+
+        .stat-value {
+            background: #fef7e0;
+            padding: 0 8px;
+            border-radius: 30px;
+            color: #c45b2c;
+            min-width: 42px;
+            text-align: center;
+        }
+
+        .visual-area {
+            background: #fffcf5;
+            padding: 30px 32px;
+            min-height: 400px;
+            border-bottom: 1px solid #f0e5d4;
+        }
+
+        .scene-icon {
+            text-align: center;
+            font-size: 3.2rem;
+            margin-bottom: 12px;
+        }
+
+        .speaker {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #5d3a1a;
+            border-left: 6px solid #9bbc6b;
+            padding-left: 18px;
+            margin-bottom: 20px;
+        }
+
+        .dialogue-text {
+            font-size: 1.08rem;
+            line-height: 1.55;
+            color: #2d2a23;
+            background: #fefaf0;
+            padding: 18px 24px;
+            border-radius: 36px;
+            box-shadow: inset 0 0 0 1px #f3e8d6, 0 6px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .choices-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 28px 32px 32px;
+            background: #fbf5e8;
+            justify-content: center;
+        }
+
+        .choice-btn {
+            background: white;
+            border: 1.5px solid #cabb97;
+            color: #3c2a1f;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1 0 210px;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .choice-btn:hover {
+            background: #eaf3df;
+            border-color: #7e9f4b;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px -8px rgba(0,0,0,0.15);
+        }
+
+        .reset-btn {
+            background: #eae2d0;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-family: inherit;
+            color: #5a4a2e;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #d9caad;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff7ed;
+            padding: 14px 32px 22px;
+            font-size: 0.75rem;
+            color: #8b7a62;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 750px) {
+            .visual-area { padding: 20px; }
+            .choice-btn { padding: 10px 14px; font-size: 0.85rem; }
+            .stats-panel { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="game-header">
+        <div class="title-area">
+            <div class="game-title">🏡 栖居·抉择之路 🚌</div>
+            <div class="role-badge" id="roleBadge">未抽取角色</div>
+        </div>
+        <div class="stats-panel">
+            <div class="stat">🌿 环境意识 <span class="stat-value" id="stat-env">0</span></div>
+            <div class="stat">💰 经济理性 <span class="stat-value" id="stat-econ">0</span></div>
+            <div class="stat">👨‍👩‍👧 社会家庭 <span class="stat-value" id="stat-social">0</span></div>
+            <div class="stat">🌟 个人追求 <span class="stat-value" id="stat-personal">0</span></div>
+        </div>
+    </div>
+    <div class="visual-area" id="visualArea">
+        <div class="scene-icon" id="sceneIcon">🏙️📋</div>
+        <div id="speakerName" class="speaker">🏷️ 决策引导员</div>
+        <div id="dialogueText" class="dialogue-text">欢迎来到“居住选择模拟器”。你将扮演一位面临市区/郊区抉择的市民。通过至少5次关键选择，你会积累环境、经济、家庭、个人倾向，最终导向一个教学结局。点击下方开始，抽取角色。</div>
+    </div>
+    <div id="choicesContainer" class="choices-area"></div>
+    <footer>
+        <div>📚 教学核心：环境·经济·社会·个人因素 → 影响居住区位</div>
+        <button id="resetGameBtn" class="reset-btn">🔄 重新开始 / 随机新角色</button>
+    </footer>
+</div>
+
+<script>
+    // ------------------- 四维倾向系统 -------------------
+    let traits = {
+        env: 0,      // 环境意识 (绿化/安静/健康)
+        econ: 0,     // 经济理性 (房价/通勤成本/性价比)
+        social: 0,   // 社会家庭 (学区/医疗/照顾家人)
+        personal: 0  // 个人追求 (便利/社交/兴趣空间)
+    };
+
+    // 角色库 (五个)
+    const characters = {
+        young_professional: {
+            name: "小陈 · 年轻白领",
+            roleDesc: "26岁，单身，市中心互联网公司上班，现住郊区通勤3小时，身心俱疲。",
+            initialMsg: "每天来回三个小时地铁，我快崩溃了。想搬到市区合租但房租翻倍……我该追求便利还是攒钱？",
+            icon: "💼🚇",
+            personalHint: "追求效率、城市活力"
+        },
+        retiree: {
+            name: "老周 · 退休夫妇",
+            roleDesc: "58岁，老伴膝盖不好，住市区5楼无电梯，附近三甲医院但环境嘈杂。",
+            initialMsg: "老伴爬不动楼梯了，郊区有电梯新房又便宜，可去医院要一个多小时。真是两难啊。",
+            icon: "👴❤️🏥",
+            personalHint: "医疗与安静环境冲突"
+        },
+        family: {
+            name: "老刘 · 有孩家庭",
+            roleDesc: "45岁，一家三口挤在市区50平老房，儿子学区尚可但无成长空间。",
+            initialMsg: "孩子需要书房，楼下太吵。郊区能买大房子但学校质量不清楚，纠结死了。",
+            icon: "👨‍👩‍👦📚",
+            personalHint: "学区 vs 居住空间"
+        },
+        entrepreneur: {
+            name: "林姐 · 创业者",
+            roleDesc: "32岁，运营初创公司，频繁见投资人、合作伙伴，需要城市社交网络。",
+            initialMsg: "市区办公室租金贵，郊区便宜但怕错过圈子机会。但郊区居住成本低能减轻公司压力。",
+            icon: "💻☕🤝",
+            personalHint: "商业资源与成本平衡"
+        },
+        freelancer: {
+            name: "阿光 · 自由职业者",
+            roleDesc: "29岁，插画师，在家办公，渴望安静、大阳台与灵感空间。",
+            initialMsg: "我需要安静创作，郊区大房子太香了。但朋友说市区艺术社区更有氛围，好难选。",
+            icon: "🎨🌳✨",
+            personalHint: "创作环境 vs 社交灵感"
+        }
+    };
+    const characterKeys = ["young_professional", "retiree", "family", "entrepreneur", "freelancer"];
+    let currentCharacterKey = null;
+    let gameActive = true;
+
+    // ---------- 结局定义 (4个典型教学结局) ----------
+    const endings = {
+        balanced_happiness: {
+            title: "🏆 结局：宜居平衡典范",
+            desc: "你综合考虑了环境、经济、家庭与个人追求，做出了高度适配的居住决策。你在这里找到了生活节奏，幸福感稳步提升。教学启示：居住区位是多因素权衡的结果，适合自己才是最优解。",
+            icon: "🏡⚖️✨"
+        },
+        economic_winner: {
+            title: "💰 结局：精明理财型",
+            desc: "经济理性主导了你的选择，你最大限度节约了开支或获得了资产增值。你可能牺牲了部分通勤舒适或环境，但财务稳健让你未来有更多选项。教学启示：经济因素权重很大，但需警惕生活质量隐性成本。",
+            icon: "📈🏦"
+        },
+        family_first: {
+            title: "👪 结局：家庭责任典范",
+            desc: "你将家人需求置于首位——学区、医疗、长辈便利。家庭纽带更紧密，孩子成长顺利，老人安心。尽管个人有所牺牲，但你收获了无价的亲情。教学启示：社会家庭因素往往成为居住决策的核心驱动力。",
+            icon: "❤️🏠👨‍👩‍👧"
+        },
+        personal_quest: {
+            title: "🎨 结局：理想主义探索者",
+            desc: "你追随个人内心，选择了激发潜能的环境。虽然可能面临现实挑战，但你活出了自己的节奏。教学启示：个人因素很重要，但需要与环境/经济制约动态平衡。",
+            icon: "🌈🎭"
+        },
+        regret_lesson: {
+            title: "📖 结局：权衡的智慧",
+            desc: "你的决策过于极端，忽略了某些关键因素，导致生活不便或经济压力。但这是一次宝贵学习——居住区位需要系统思考，重来一次你会做得更好。",
+            icon: "🧭📚"
+        }
+    };
+
+    function updateStatsUI() {
+        document.getElementById("stat-env").innerText = traits.env;
+        document.getElementById("stat-econ").innerText = traits.econ;
+        document.getElementById("stat-social").innerText = traits.social;
+        document.getElementById("stat-personal").innerText = traits.personal;
+    }
+
+    function applyEffect(effects) {
+        if (!effects) return;
+        if (effects.env) traits.env += effects.env;
+        if (effects.econ) traits.econ += effects.econ;
+        if (effects.social) traits.social += effects.social;
+        if (effects.personal) traits.personal += effects.personal;
+        updateStatsUI();
+    }
+
+    // 结局判定
+    function determineEnding() {
+        const { env, econ, social, personal } = traits;
+        const sum = env + econ + social + personal;
+        if (sum < 2) return "regret_lesson";
+        const maxVal = Math.max(env, econ, social, personal);
+        if (social === maxVal && social >= 2) return "family_first";
+        if (econ === maxVal && econ >= 2) return "economic_winner";
+        if (personal === maxVal && personal >= 2) return "personal_quest";
+        if (env === maxVal && env >= 2) return "balanced_happiness";
+        const spread = Math.max(env, econ, social, personal) - Math.min(env, econ, social, personal);
+        if (spread <= 2 && sum >= 4) return "balanced_happiness";
+        return "regret_lesson";
+    }
+
+    function showEnding() {
+        gameActive = false;
+        const endingKey = determineEnding();
+        const ending = endings[endingKey] || endings.regret_lesson;
+        document.getElementById("speakerName").innerHTML = "📋 居住决策报告 · 结局";
+        document.getElementById("dialogueText").innerHTML = `<strong>${ending.title}</strong><br><br>${ending.desc}<br><br><span style="background:#e9e0cf; padding:6px 16px; border-radius:40px;">🏘️ 教学总结：环境、经济、社会家庭、个人因素共同影响居住区位，没有完美答案，只有最适合自己的权衡。</span>`;
+        document.getElementById("sceneIcon").innerHTML = ending.icon;
+        const choicesDiv = document.getElementById("choicesContainer");
+        choicesDiv.innerHTML = `<button class="reset-btn" id="endingReset" style="background:#d9ceaa;">🏠 重新开始 / 体验新角色</button>`;
+        document.getElementById("endingReset").addEventListener("click", () => resetGame());
+        const roleBadge = document.getElementById("roleBadge");
+        if(roleBadge) roleBadge.innerText = "游戏已完结";
+    }
+
+    // ---------- 动态渲染选项 ----------
+    function renderChoices(choicesArray) {
+        const container = document.getElementById("choicesContainer");
+        container.innerHTML = "";
+        for (let ch of choicesArray) {
+            const btn = document.createElement("button");
+            btn.classList.add("choice-btn");
+            btn.innerText = ch.text;
+            btn.addEventListener("click", () => {
+                if (!gameActive) return;
+                if (ch.effects) applyEffect(ch.effects);
+                if (ch.onSelect) ch.onSelect();
+                else if (ch.nextNode) loadStoryNode(ch.nextNode);
+            });
+            container.appendChild(btn);
+        }
+    }
+
+    // ---------- 剧情节点库（确保至少5个独立选择节点）----------
+    // 节点设计：角色介绍 → 节点A(初步倾向) → 节点B(通勤/成本讨论) → 节点C(家庭/医疗/学校) → 节点D(环境与个人空间) → 节点E(社会支持与未来) → 最终决策节点
+    let storyNodes = {};
+
+    // 动态构建节点（基于角色）
+    function buildNodesForCharacter(charKey) {
+        const char = characters[charKey];
+        // 节点唯一前缀
+        const prefix = `char_${charKey}`;
+        return {
+            // 节点0：角色深度介绍
+            [prefix + "_intro"]: {
+                speaker: `👤 ${char.name}`,
+                dialogue: `${char.roleDesc}<br><br>“${char.initialMsg}”<br><br>💡 请你站在他/她的角度，一步步做出居住决策。`,
+                icon: char.icon,
+                choices: [
+                    { text: "🏙️ 初步倾向：市区更合适，便利优先", effects: { personal: +2, econ: -1, social: +1 }, nextNode: prefix + "_question_transport" },
+                    { text: "🌳 初步倾向：郊区更合适，空间与环境优先", effects: { env: +2, econ: +1, social: -1, personal: +1 }, nextNode: prefix + "_question_transport" }
+                ]
+            },
+            // 节点1：通勤/交通成本讨论（第2个选择）
+            [prefix + "_question_transport"]: {
+                speaker: "🚌 通勤顾问",
+                dialogue: "交通成本与时间是最现实的考量。市区通勤短但房租/房贷高；郊区通勤长但居住成本低。结合角色情况，你更看重什么？",
+                icon: "⏱️💸",
+                choices: [
+                    { text: "🚄 时间就是金钱，减少通勤疲惫", effects: { personal: +1, econ: -1, social: 0 }, nextNode: prefix + "_family_medical" },
+                    { text: "💰 节省居住成本，接受较长通勤", effects: { econ: +2, env: -1, personal: -1 }, nextNode: prefix + "_family_medical" },
+                    { text: "⚖️ 寻找中间方案（近郊地铁沿线）", effects: { econ: +1, personal: +1, env: +1 }, nextNode: prefix + "_family_medical" }
+                ]
+            },
+            // 节点2：家庭/医疗/学校（第3个选择）
+            [prefix + "_family_medical"]: {
+                speaker: "🏥 社会支持顾问",
+                dialogue: "医疗资源、学校质量、照顾家人是重要社会因素。尤其对老人和孩子影响巨大。你如何权衡？",
+                icon: "🏫❤️",
+                choices: [
+                    { text: "👵 优先考虑老人医疗便捷 / 孩子学区", effects: { social: +3, econ: -1, personal: -1 }, nextNode: prefix + "_environment_space" },
+                    { text: "🏡 更看重居住空间和家庭舒适度", effects: { env: +2, personal: +1, social: -1 }, nextNode: prefix + "_environment_space" },
+                    { text: "🔁 折中：近郊有好学校/分院", effects: { social: +1, env: +1, econ: 0 }, nextNode: prefix + "_environment_space" }
+                ]
+            },
+            // 节点3：环境与个人空间（第4个选择）
+            [prefix + "_environment_space"]: {
+                speaker: "🌳 环境与生活质量顾问",
+                dialogue: "绿化、噪音、居住密度、个人活动空间——这些环境因素深刻影响幸福感。你的倾向是？",
+                icon: "🌿🏞️",
+                choices: [
+                    { text: "🍃 追求安静、低密、公园绿地", effects: { env: +2, personal: +1, econ: -1 }, nextNode: prefix + "_social_future" },
+                    { text: "🏙️ 接受市区喧嚣，换取便利", effects: { personal: +1, social: +1, env: -2 }, nextNode: prefix + "_social_future" },
+                    { text: "🏡 需要独立工作/创作空间", effects: { personal: +2, env: +1, econ: -1 }, nextNode: prefix + "_social_future" }
+                ]
+            },
+            // 节点4：社交/未来发展（第5个选择）
+            [prefix + "_social_future"]: {
+                speaker: "🤝 未来发展顾问",
+                dialogue: "社交圈、职业机会、社区氛围也是隐形决策点。未来三到五年，你希望获得什么？",
+                icon: "🌟📈",
+                choices: [
+                    { text: "👥 更多社交与行业机会", effects: { personal: +2, social: +1, econ: -1 }, nextNode: prefix + "_final_decision" },
+                    { text: "🧘 独立自由，减少无效社交", effects: { personal: +1, env: +1, social: -2 }, nextNode: prefix + "_final_decision" },
+                    { text: "🏘️ 稳定社区邻里关系", effects: { social: +2, env: +1, personal: 0 }, nextNode: prefix + "_final_decision" }
+                ]
+            },
+            // 节点5：最终决策（第6个选择，充分保证至少5+选择）
+            [prefix + "_final_decision"]: {
+                speaker: `🏁 最终决策 · ${char.name}`,
+                dialogue: "结合以上所有讨论，现在请你做出最终居住区位决定。你的选择会综合所有倾向，并生成结局报告。",
+                icon: "📌⚖️",
+                choices: [
+                    { text: "🏙️ 选择市区：便利、社交、核心资源", effects: { personal: +1, social: +1, econ: -1 }, final: true },
+                    { text: "🌳 选择郊区：安静、空间、性价比", effects: { env: +2, econ: +1, personal: +1 }, final: true }
+                ]
+            }
+        };
+    }
+
+    let currentNodes = null;
+    let currentNodeId = null;
+
+    function loadStoryNode(nodeId) {
+        if (!gameActive) return;
+        if (!currentNodes || !currentNodes[nodeId]) {
+            // 安全回退
+            resetGame();
+            return;
+        }
+        currentNodeId = nodeId;
+        const node = currentNodes[nodeId];
+        document.getElementById("speakerName").innerHTML = node.speaker;
+        document.getElementById("dialogueText").innerHTML = node.dialogue;
+        document.getElementById("sceneIcon").innerHTML = node.icon || "🏡";
+        
+        // 检查是否为最终决策特殊处理
+        if (node.choices && node.choices[0] && node.choices[0].final) {
+            // 最终选项，直接应用效果并结束
+            const choices = node.choices;
+            renderChoices(choices.map(ch => ({
+                text: ch.text,
+                effects: ch.effects,
+                onSelect: () => {
+                    if (!gameActive) return;
+                    applyEffect(ch.effects);
+                    showEnding();
+                }
+            })));
+        } else {
+            renderChoices(node.choices.map(ch => ({
+                text: ch.text,
+                effects: ch.effects,
+                nextNode: ch.nextNode,
+                onSelect: null
+            })));
+        }
+    }
+
+    // 初始化角色剧情
+    function startGameWithCharacter(charKey) {
+        gameActive = true;
+        currentCharacterKey = charKey;
+        const char = characters[charKey];
+        document.getElementById("roleBadge").innerText = `${char.name}`;
+        // 重置倾向
+        traits = { env: 0, econ: 0, social: 0, personal: 0 };
+        updateStatsUI();
+        // 构建该角色的剧情节点
+        currentNodes = buildNodesForCharacter(charKey);
+        const startNodeId = `char_${charKey}_intro`;
+        if (currentNodes[startNodeId]) {
+            loadStoryNode(startNodeId);
+        } else {
+            resetGame();
+        }
+    }
+
+    // 随机抽取角色
+    function randomCharacterStart() {
+        const randomIndex = Math.floor(Math.random() * characterKeys.length);
+        const key = characterKeys[randomIndex];
+        startGameWithCharacter(key);
+    }
+
+    function resetGame() {
+        // 重置所有状态
+        gameActive = true;
+        currentCharacterKey = null;
+        currentNodes = null;
+        traits = { env: 0, econ: 0, social: 0, personal: 0 };
+        updateStatsUI();
+        document.getElementById("roleBadge").innerText = "未抽取角色";
+        document.getElementById("speakerName").innerHTML = "🏷️ 决策引导员";
+        document.getElementById("dialogueText").innerHTML = "欢迎来到“居住选择模拟器”。你将扮演一位面临市区/郊区抉择的市民。通过至少5次关键选择，你会积累环境、经济、家庭、个人倾向，最终导向一个教学结局。点击下方开始，抽取角色。";
+        document.getElementById("sceneIcon").innerHTML = "🏙️📋";
+        const choicesDiv = document.getElementById("choicesContainer");
+        choicesDiv.innerHTML = `<button class="choice-btn" id="startRandomBtn">🎲 随机抽取角色开始</button>`;
+        const startBtn = document.getElementById("startRandomBtn");
+        if (startBtn) startBtn.addEventListener("click", () => randomCharacterStart());
+    }
+
+    // 绑定重置按钮事件
+    document.getElementById("resetGameBtn").addEventListener("click", () => resetGame());
+    // 启动
+    resetGame();
+</script>
+</body>
+</html>
